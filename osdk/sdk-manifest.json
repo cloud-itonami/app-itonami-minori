@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-minori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMinori",
+  "ontologySha256": "e469e25a627544e2f992486e53303ef92535e9e2bb1b14a973f476dd28d81e07",
+  "ontologyMetadataSha256": "4b806add3a79f5955aad7ead8ebab04b86d4f97b404f8ac833dbd948c61ad362",
+  "sdkTreeSha256": "dd1f1afcae3e1cfca2b37cc468fc6660f34dbec4be5ef34e9329b9904cb9dfbd",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "73cac5ddc11c4b8f228813af9908de9303be6c7768babde76ca1a3da2984e608"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9cad50d0b0df3c92b4274a986af532f34307e33966e594a1b225d172dfffc4cb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0f6b8c08595644882fb954fdf6bea8939b08f4014d020b87d20f09de7b5d9366"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceReactLoopBeat.ts",
+      "sha256": "1acd45e3e98e375814b6af423ef349b7158fd2bde75b419249fadf415a9ed7e1"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollActorToRoster.ts",
+      "sha256": "83ffbdbb3a6b4398874d78d9d33552013dd154ef8202b94b38165ed2aa840b46"
+    },
+    {
+      "path": "sdk/ontology/actions/executeMeasureCycle.ts",
+      "sha256": "f5b65dea2559fac83010946837c9e28eb4e46316afccbb690231aac85b45a6da"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeDryRunAction.ts",
+      "sha256": "a4795f9f84e63a84634365defcc3b89b7ce23ae04fdf38c9ccc4d4dbd529a1aa"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGrowthSnapshot.ts",
+      "sha256": "8fac22d7aa3473df946cf1ed252c55109b0d39ddcd511623f7bab1530189061e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ceb2b1d9c25277d1144675c900bbd1700edf6f69c0411763140f938221aec8f6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5df65f02aecbd34133fd6dd739132e0e9de095cfa56eeee43b2e2667d431ded2"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorRosterEntry.ts",
+      "sha256": "11209a2c84f350617d2a9e18cb24b973e782037a14283d685fcf9884805229b9"
+    },
+    {
+      "path": "sdk/ontology/objects/GrowthScoreSnapshot.ts",
+      "sha256": "8c173a51d433f25f54c903b3dffa4be0aeea6afc640e154ef5984dbba89f646e"
+    },
+    {
+      "path": "sdk/ontology/objects/MeasureCycleRecord.ts",
+      "sha256": "75656a71dac7b99ff1fbf647a7216da525213209081a117ab7b37de190e1155a"
+    },
+    {
+      "path": "sdk/ontology/objects/ReactLoopBeat.ts",
+      "sha256": "5b22b5d434b40a89299139098b8d10636da304ad8e97405f551f4f3095bc965b"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialActionProposal.ts",
+      "sha256": "c83674da3a49be2b318045091dd1a0e448cc4d23127a02331494496284799c60"
+    },
+    {
+      "path": "sdk/ontology/objects/ValuationArtifact.ts",
+      "sha256": "d7b5866768283693b76974489e7c8df6b056655525ac1aa62b9a4cfe0c344fd0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
