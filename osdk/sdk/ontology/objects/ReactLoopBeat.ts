@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MeasureCycleRecord } from './MeasureCycleRecord.js';
+import type { SocialActionProposal } from './SocialActionProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,46 @@ import type {
 
 export namespace ReactLoopBeat {
   export type PropertyKeys =
-    | 'beatNumber'
-    | 'completedAt'
+    | 'beatSequence'
+    | 'beatTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isHealthy'
-    | 'phase'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'responseLatencyMs'
+    | 'triggerCondition'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reactLoopBeat: $SingleLinkAccessor<MeasureCycleRecord>;
+    readonly measureCycleRecord: $SingleLinkAccessor<MeasureCycleRecord>;
+    readonly socialActionProposals: SocialActionProposal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BeatNumber'
+     *   display name: 'BeatSequence'
      */
-    readonly beatNumber: $PropType['integer'] | undefined;
+    readonly beatSequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'BeatTimestamp'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly beatTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +97,27 @@ export namespace ReactLoopBeat {
     /**
      *   property status: active
      *
-     *   display name: 'Phase'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phase: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponseLatencyMs'
+     */
+    readonly responseLatencyMs: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggerCondition'
+     */
+    readonly triggerCondition: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface ReactLoopBeat extends $ObjectTypeDefinition {
     strictProps: ReactLoopBeat.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReactLoopBeat';
-    description: 'A single iteration of the minori react loop following observe-measure-implement-evaluate.';
+    description: 'A single beat in the react loop that drives continuous adjustment of the growth runtime toward target scores.';
     displayName: 'React Loop Beat';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface ReactLoopBeat extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reactLoopBeat: $ObjectMetadata.Link<MeasureCycleRecord, false>;
+      measureCycleRecord: $ObjectMetadata.Link<MeasureCycleRecord, false>;
+      socialActionProposals: $ObjectMetadata.Link<SocialActionProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,21 @@ export interface ReactLoopBeat extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BeatNumber'
+       *   display name: 'BeatSequence'
        */
-      beatNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      beatSequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'BeatTimestamp'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      beatTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +239,27 @@ export interface ReactLoopBeat extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Phase'
+       *   display name: 'OntologyVerificationState'
        */
-      phase: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponseLatencyMs'
+       */
+      responseLatencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggerCondition'
+       */
+      triggerCondition: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

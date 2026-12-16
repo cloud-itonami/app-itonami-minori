@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GrowthScoreSnapshot } from './GrowthScoreSnapshot.js';
-import type { ActorRosterEntry } from './ActorRosterEntry.js';
+import type { ReactLoopBeat } from './ReactLoopBeat.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,39 @@ import type {
 
 export namespace SocialActionProposal {
   export type PropertyKeys =
+    | 'actionType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDryRun'
-    | 'proposedAt'
-    | 'proposedDelta'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'predictedImpact'
+    | 'proposalTimestamp'
+    | 'repositoryAnchorId'
     | 'riskLevel'
-    | 'targetLever'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly rosterEntries: $SingleLinkAccessor<ActorRosterEntry>;
-    readonly targetedSnapshots: GrowthScoreSnapshot.ObjectSet;
+    readonly reactLoopBeat: $SingleLinkAccessor<ReactLoopBeat>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActionType'
+     */
+    readonly actionType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +83,39 @@ export namespace SocialActionProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsDryRun'
+     *   display name: 'IsApproved'
      */
-    readonly isDryRun: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedDelta'
+     *   display name: 'PredictedImpact'
      */
-    readonly proposedDelta: $PropType['double'] | undefined;
+    readonly predictedImpact: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProposalTimestamp'
+     */
+    readonly proposalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RiskLevel'
      */
     readonly riskLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetLever'
-     */
-    readonly targetLever: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface SocialActionProposal extends $ObjectTypeDefinition {
     strictProps: SocialActionProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialActionProposal';
-    description: 'A dry-run social action proposed by the react runtime to close a growth lever gap.';
+    description: 'A dry-run proposal for a social action that would influence the growth score, requiring evaluation before execution.';
     displayName: 'Social Action Proposal';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,30 @@ export interface SocialActionProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rosterEntries: $ObjectMetadata.Link<ActorRosterEntry, false>;
-      targetedSnapshots: $ObjectMetadata.Link<GrowthScoreSnapshot, true>;
+      reactLoopBeat: $ObjectMetadata.Link<ReactLoopBeat, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActionType'
+       */
+      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +224,39 @@ export interface SocialActionProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDryRun'
+       *   display name: 'IsApproved'
        */
-      isDryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedDelta'
+       *   display name: 'PredictedImpact'
        */
-      proposedDelta: $PropertyDef<'double', 'nullable', 'single'>;
+      predictedImpact: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProposalTimestamp'
+       */
+      proposalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RiskLevel'
        */
       riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetLever'
-       */
-      targetLever: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

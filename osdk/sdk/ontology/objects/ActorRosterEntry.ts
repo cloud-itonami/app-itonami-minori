@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GrowthScoreSnapshot } from './GrowthScoreSnapshot.js';
-import type { SocialActionProposal } from './SocialActionProposal.js';
+import type { ValuationArtifact } from './ValuationArtifact.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,48 @@ import type {
 
 export namespace ActorRosterEntry {
   export type PropertyKeys =
-    | 'actorName'
-    | 'consumedVolume'
+    | 'actorAlias'
+    | 'adoptionScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enrollmentTimestamp'
     | 'entityId'
     | 'executionMode'
-    | 'exportVolume'
     | 'governanceStatus'
-    | 'joinedAt'
-    | 'sosRewardActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rosterStatus'
+    | 'sosRewardEligible'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly participatedActions: SocialActionProposal.ObjectSet;
-    readonly scoreSnapshots: $SingleLinkAccessor<GrowthScoreSnapshot>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly growthSnapshots: GrowthScoreSnapshot.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly valuationArtifacts: ValuationArtifact.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'ActorAlias'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly actorAlias: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsumedVolume'
+     *   display name: 'AdoptionScore'
      */
-    readonly consumedVolume: $PropType['double'] | undefined;
+    readonly adoptionScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +77,12 @@ export namespace ActorRosterEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EnrollmentTimestamp'
+     */
+    readonly enrollmentTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -76,27 +95,33 @@ export namespace ActorRosterEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ExportVolume'
-     */
-    readonly exportVolume: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SosRewardActive'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sosRewardActive: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RosterStatus'
+     */
+    readonly rosterStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SosRewardEligible'
+     */
+    readonly sosRewardEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +164,7 @@ export interface ActorRosterEntry extends $ObjectTypeDefinition {
     strictProps: ActorRosterEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorRosterEntry';
-    description: 'An individual actor in the social-capital network with their participation and contribution status.';
+    description: 'A participant in the social-capital network tracked by minori, representing an individual agent whose adoption and contribution behavior drives the growth score.';
     displayName: 'Actor Roster Entry';
     icon: {
       type: 'blueprint';
@@ -148,14 +173,16 @@ export interface ActorRosterEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      participatedActions: $ObjectMetadata.Link<SocialActionProposal, true>;
-      scoreSnapshots: $ObjectMetadata.Link<GrowthScoreSnapshot, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      growthSnapshots: $ObjectMetadata.Link<GrowthScoreSnapshot, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      valuationArtifacts: $ObjectMetadata.Link<ValuationArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +191,21 @@ export interface ActorRosterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'ActorAlias'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      actorAlias: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsumedVolume'
+       *   display name: 'AdoptionScore'
        */
-      consumedVolume: $PropertyDef<'double', 'nullable', 'single'>;
+      adoptionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +221,12 @@ export interface ActorRosterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnrollmentTimestamp'
+       */
+      enrollmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -200,27 +239,33 @@ export interface ActorRosterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExportVolume'
-       */
-      exportVolume: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SosRewardActive'
+       *   display name: 'RepositoryAnchorId'
        */
-      sosRewardActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RosterStatus'
+       */
+      rosterStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SosRewardEligible'
+       */
+      sosRewardEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

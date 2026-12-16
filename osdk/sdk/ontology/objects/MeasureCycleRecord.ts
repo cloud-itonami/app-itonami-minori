@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ReactLoopBeat } from './ReactLoopBeat.js';
+import type { ValuationArtifact } from './ValuationArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,34 @@ import type {
 
 export namespace MeasureCycleRecord {
   export type PropertyKeys =
-    | 'capturedVsAddressableGap'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cycleIndex'
+    | 'cyclePhase'
+    | 'cycleTimestamp'
+    | 'deltaFromBaseline'
     | 'egressPermitted'
-    | 'energyFlowAmplification'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGapClosing'
-    | 'measuredAt'
+    | 'isComplete'
+    | 'metricsCaptured'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly measureCycles: ReactLoopBeat.ObjectSet;
+    readonly reactBeats: ReactLoopBeat.ObjectSet;
+    readonly valuationArtifact: $SingleLinkAccessor<ValuationArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedVsAddressableGap'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedVsAddressableGap: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +55,27 @@ export namespace MeasureCycleRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CycleIndex'
+     *   display name: 'CyclePhase'
      */
-    readonly cycleIndex: $PropType['integer'] | undefined;
+    readonly cyclePhase: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CycleTimestamp'
+     */
+    readonly cycleTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeltaFromBaseline'
+     */
+    readonly deltaFromBaseline: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnergyFlowAmplification'
-     */
-    readonly energyFlowAmplification: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +97,27 @@ export namespace MeasureCycleRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsGapClosing'
+     *   display name: 'IsComplete'
      */
-    readonly isGapClosing: $PropType['boolean'] | undefined;
+    readonly isComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'MetricsCaptured'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly metricsCaptured: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface MeasureCycleRecord extends $ObjectTypeDefinition {
     strictProps: MeasureCycleRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeasureCycleRecord';
-    description: 'A single measure step in the observe-measure-implement-evaluate loop, capturing metrics at a given beat.';
+    description: 'A single measurement cycle in the observe-measure-implement-evaluate loop, capturing metrics and deltas for a given beat.';
     displayName: 'Measure Cycle Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface MeasureCycleRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      measureCycles: $ObjectMetadata.Link<ReactLoopBeat, true>;
+      reactBeats: $ObjectMetadata.Link<ReactLoopBeat, true>;
+      valuationArtifact: $ObjectMetadata.Link<ValuationArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +185,9 @@ export interface MeasureCycleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedVsAddressableGap'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedVsAddressableGap: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +197,27 @@ export interface MeasureCycleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CycleIndex'
+       *   display name: 'CyclePhase'
        */
-      cycleIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      cyclePhase: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CycleTimestamp'
+       */
+      cycleTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeltaFromBaseline'
+       */
+      deltaFromBaseline: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnergyFlowAmplification'
-       */
-      energyFlowAmplification: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +239,27 @@ export interface MeasureCycleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGapClosing'
+       *   display name: 'IsComplete'
        */
-      isGapClosing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'MetricsCaptured'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      metricsCaptured: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

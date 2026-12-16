@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordGrowthSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adoptionRate: {
-      displayName: 'AdoptionRate';
+    adoptionFraction: {
+      displayName: 'AdoptionFraction';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    captureRate: {
-      displayName: 'CaptureRate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    captureRatio: {
+      displayName: 'CaptureRatio';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -47,8 +53,8 @@ export namespace recordGrowthSnapshot {
       nullable: false;
       type: 'string';
     };
-    etaValue: {
-      displayName: 'EtaValue';
+    etaRatio: {
+      displayName: 'EtaRatio';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -65,11 +71,23 @@ export namespace recordGrowthSnapshot {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     phiValue: {
       displayName: 'PhiValue';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     snapshotTimestamp: {
       displayName: 'SnapshotTimestamp';
@@ -92,12 +110,14 @@ export namespace recordGrowthSnapshot {
   };
 
   /**
-   * Persist a new composite growth score snapshot at the current beat.
+   * Persist an as-of growth history snapshot computing the composite G score from current levers.
    */
   export interface Params {
-    readonly adoptionRate: ActionParam.PrimitiveType<'double'>;
+    readonly adoptionFraction: ActionParam.PrimitiveType<'double'>;
 
-    readonly captureRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly captureRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly compositeScore: ActionParam.PrimitiveType<'double'>;
 
@@ -107,13 +127,17 @@ export namespace recordGrowthSnapshot {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly etaValue: ActionParam.PrimitiveType<'double'>;
+    readonly etaRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly phiValue?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly snapshotTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace recordGrowthSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Persist a new composite growth score snapshot at the current beat.
+     * Persist an as-of growth history snapshot computing the composite G score from current levers.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordGrowthSnapshot.Params,
@@ -140,22 +164,25 @@ export namespace recordGrowthSnapshot {
 }
 
 /**
- * Persist a new composite growth score snapshot at the current beat.
+ * Persist an as-of growth history snapshot computing the composite G score from current levers.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} adoptionRate
- * @param {ActionParam.PrimitiveType<"double">} [captureRate]
+ * @param {ActionParam.PrimitiveType<"double">} adoptionFraction
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [captureRatio]
  * @param {ActionParam.PrimitiveType<"double">} compositeScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"double">} etaValue
+ * @param {ActionParam.PrimitiveType<"double">} etaRatio
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} [phiValue]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [snapshotTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace recordGrowthSnapshot {
 export interface recordGrowthSnapshot extends ActionDefinition<recordGrowthSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordGrowthSnapshot';
-    description: 'Persist a new composite growth score snapshot at the current beat.';
+    description: 'Persist an as-of growth history snapshot computing the composite G score from current levers.';
     displayName: 'Record Growth Snapshot';
     modifiedEntities: {
       GrowthScoreSnapshot: {

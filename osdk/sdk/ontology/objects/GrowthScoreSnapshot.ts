@@ -2,8 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ActorRosterEntry } from './ActorRosterEntry.js';
-import type { SocialActionProposal } from './SocialActionProposal.js';
-import type { ValuationArtifact } from './ValuationArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +17,46 @@ import type {
 
 export namespace GrowthScoreSnapshot {
   export type PropertyKeys =
-    | 'adoptionRate'
-    | 'captureRate'
+    | 'adoptionFraction'
+    | 'canonicalTargetId'
+    | 'captureRatio'
     | 'compositeScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'etaValue'
+    | 'etaRatio'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'phiValue'
+    | 'repositoryAnchorId'
     | 'snapshotTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly rosterEntries: ActorRosterEntry.ObjectSet;
-    readonly socialActionProposals: $SingleLinkAccessor<SocialActionProposal>;
-    readonly valuationArtifacts: $SingleLinkAccessor<ValuationArtifact>;
+    readonly actorRosterEntry: $SingleLinkAccessor<ActorRosterEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdoptionRate'
+     *   display name: 'AdoptionFraction'
      */
-    readonly adoptionRate: $PropType['double'] | undefined;
+    readonly adoptionFraction: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaptureRate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly captureRate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CaptureRatio'
+     */
+    readonly captureRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +84,9 @@ export namespace GrowthScoreSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'EtaValue'
+     *   display name: 'EtaRatio'
      */
-    readonly etaValue: $PropType['double'] | undefined;
+    readonly etaRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +102,21 @@ export namespace GrowthScoreSnapshot {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PhiValue'
      */
     readonly phiValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +165,7 @@ export interface GrowthScoreSnapshot extends $ObjectTypeDefinition {
     strictProps: GrowthScoreSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GrowthScoreSnapshot';
-    description: 'A point-in-time snapshot of the composite social-capital growth score G = 0.35·η + 0.30·adoption + 0.20·capture + 0.15·Φ.';
+    description: 'An as-of point-in-time record of the composite social-capital growth score G = 0.35·η + 0.30·adoption + 0.20·capture + 0.15·Φ.';
     displayName: 'Growth Score Snapshot';
     icon: {
       type: 'blueprint';
@@ -157,15 +174,13 @@ export interface GrowthScoreSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rosterEntries: $ObjectMetadata.Link<ActorRosterEntry, true>;
-      socialActionProposals: $ObjectMetadata.Link<SocialActionProposal, false>;
-      valuationArtifacts: $ObjectMetadata.Link<ValuationArtifact, false>;
+      actorRosterEntry: $ObjectMetadata.Link<ActorRosterEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +189,21 @@ export interface GrowthScoreSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdoptionRate'
+       *   display name: 'AdoptionFraction'
        */
-      adoptionRate: $PropertyDef<'double', 'nullable', 'single'>;
+      adoptionFraction: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaptureRate'
+       *   display name: 'CanonicalTargetId'
        */
-      captureRate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CaptureRatio'
+       */
+      captureRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +231,9 @@ export interface GrowthScoreSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EtaValue'
+       *   display name: 'EtaRatio'
        */
-      etaValue: $PropertyDef<'double', 'nullable', 'single'>;
+      etaRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +249,21 @@ export interface GrowthScoreSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PhiValue'
        */
       phiValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,5 +1,6 @@
 export {
   advanceReactLoopBeat,
+  approveSocialAction,
   enrollActorToRoster,
   executeMeasureCycle,
   proposeDryRunAction,
@@ -12,8 +13,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorRosterEntry,
+  RepositoryAnchor,
   GrowthScoreSnapshot,
   MeasureCycleRecord,
+  SekaiShushuDomain,
   ReactLoopBeat,
   SocialActionProposal,
   ValuationArtifact,
