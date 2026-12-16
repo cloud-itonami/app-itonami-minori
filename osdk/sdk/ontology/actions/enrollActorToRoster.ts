@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enrollActorToRoster {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorName: {
-      displayName: 'ActorName';
+    actorAlias: {
+      displayName: 'ActorAlias';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consumedVolume: {
-      displayName: 'ConsumedVolume';
+    adoptionScore: {
+      displayName: 'AdoptionScore';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +41,12 @@ export namespace enrollActorToRoster {
       nullable: false;
       type: 'boolean';
     };
+    enrollmentTimestamp: {
+      displayName: 'EnrollmentTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
@@ -47,26 +59,32 @@ export namespace enrollActorToRoster {
       nullable: false;
       type: 'string';
     };
-    exportVolume: {
-      displayName: 'ExportVolume';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    joinedAt: {
-      displayName: 'JoinedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    sosRewardActive: {
-      displayName: 'SosRewardActive';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rosterStatus: {
+      displayName: 'RosterStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sosRewardEligible: {
+      displayName: 'SosRewardEligible';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
@@ -86,28 +104,34 @@ export namespace enrollActorToRoster {
   };
 
   /**
-   * Add a new actor to the social-capital roster and initialize their contribution tracking.
+   * Enroll a new actor into the social-capital roster, setting initial adoption score and eligibility flags.
    */
   export interface Params {
-    readonly actorName: ActionParam.PrimitiveType<'string'>;
+    readonly actorAlias: ActionParam.PrimitiveType<'string'>;
 
-    readonly consumedVolume?: ActionParam.PrimitiveType<'double'> | null;
+    readonly adoptionScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly enrollmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly exportVolume: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly joinedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sosRewardActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rosterStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly sosRewardEligible: ActionParam.PrimitiveType<'boolean'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace enrollActorToRoster {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add a new actor to the social-capital roster and initialize their contribution tracking.
+     * Enroll a new actor into the social-capital roster, setting initial adoption score and eligibility flags.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrollActorToRoster.Params,
@@ -132,29 +156,32 @@ export namespace enrollActorToRoster {
 }
 
 /**
- * Add a new actor to the social-capital roster and initialize their contribution tracking.
+ * Enroll a new actor into the social-capital roster, setting initial adoption score and eligibility flags.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorName
- * @param {ActionParam.PrimitiveType<"double">} [consumedVolume]
+ * @param {ActionParam.PrimitiveType<"string">} actorAlias
+ * @param {ActionParam.PrimitiveType<"double">} [adoptionScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [enrollmentTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} exportVolume
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [joinedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} sosRewardActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} rosterStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} sosRewardEligible
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enrollActorToRoster extends ActionDefinition<enrollActorToRoster.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrollActorToRoster';
-    description: 'Add a new actor to the social-capital roster and initialize their contribution tracking.';
+    description: 'Enroll a new actor into the social-capital roster, setting initial adoption score and eligibility flags.';
     displayName: 'Enroll Actor to Roster';
     modifiedEntities: {
       ActorRosterEntry: {

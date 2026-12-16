@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GrowthScoreSnapshot } from './GrowthScoreSnapshot.js';
+import type { MeasureCycleRecord } from './MeasureCycleRecord.js';
+import type { ActorRosterEntry } from './ActorRosterEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +18,52 @@ import type {
 
 export namespace ValuationArtifact {
   export type PropertyKeys =
-    | 'addressableValue'
-    | 'adrReference'
+    | 'addressableCount'
+    | 'artifactTimestamp'
+    | 'canonicalTargetId'
+    | 'capturedCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'somMilestone'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'valuationPath';
 
   export interface Links {
-    readonly informedSnapshots: GrowthScoreSnapshot.ObjectSet;
+    readonly actorRosterEntry: $SingleLinkAccessor<ActorRosterEntry>;
+    readonly measureCycles: MeasureCycleRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AddressableValue'
+     *   display name: 'AddressableCount'
      */
-    readonly addressableValue: $PropType['double'] | undefined;
+    readonly addressableCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'ArtifactTimestamp'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly artifactTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedCount'
+     */
+    readonly capturedCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +97,21 @@ export namespace ValuationArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'SomMilestone'
+     *   display name: 'IsCurrent'
      */
-    readonly somMilestone: $PropType['double'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface ValuationArtifact extends $ObjectTypeDefinition {
     strictProps: ValuationArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ValuationArtifact';
-    description: 'A static MAP artifact (ADR-2606261114) that measures where social-capital value could come from.';
+    description: "A static MAP artifact (ADR-2606261114) that measures where social-capital value could come from, serving as the baseline for minori's reactive runtime.";
     displayName: 'Valuation Artifact';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface ValuationArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      informedSnapshots: $ObjectMetadata.Link<GrowthScoreSnapshot, true>;
+      actorRosterEntry: $ObjectMetadata.Link<ActorRosterEntry, false>;
+      measureCycles: $ObjectMetadata.Link<MeasureCycleRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +185,27 @@ export interface ValuationArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AddressableValue'
+       *   display name: 'AddressableCount'
        */
-      addressableValue: $PropertyDef<'double', 'nullable', 'single'>;
+      addressableCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'ArtifactTimestamp'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedCount'
+       */
+      capturedCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +239,21 @@ export interface ValuationArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SomMilestone'
+       *   display name: 'IsCurrent'
        */
-      somMilestone: $PropertyDef<'double', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

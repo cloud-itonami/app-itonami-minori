@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-react-loop-beat": {
       "apiName": "advance-react-loop-beat",
-      "description": "Mark the current beat as completed and initiate the next beat in the react loop.",
+      "description": "Process the next beat in the react loop, adjusting runtime parameters toward growth targets.",
       "displayName": "Advance React Loop Beat",
       "operations": [
         {
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "beatNumber": {
+        "beatSequence": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "BeatNumber",
+          "displayName": "BeatSequence",
           "required": true,
           "typeClasses": []
         },
-        "completedAt": {
+        "beatTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "BeatTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -127,21 +136,39 @@
           "required": false,
           "typeClasses": []
         },
-        "phase": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Phase",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "responseLatencyMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResponseLatencyMs",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "triggerCondition": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "TriggerCondition",
           "required": true,
           "typeClasses": []
         },
@@ -167,32 +194,32 @@
       "rid": "ri.action.advance-react-loop-beat",
       "status": "ACTIVE"
     },
-    "enroll-actor-to-roster": {
-      "apiName": "enroll-actor-to-roster",
-      "description": "Add a new actor to the social-capital roster and initialize their contribution tracking.",
-      "displayName": "Enroll Actor to Roster",
+    "approve-social-action": {
+      "apiName": "approve-social-action",
+      "description": "Approve a dry-run social action proposal for execution, transitioning it from proposed to approved state.",
+      "displayName": "Approve Social Action",
       "operations": [
         {
-          "objectTypeApiName": "ActorRosterEntry",
+          "objectTypeApiName": "SocialActionProposal",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "actorName": {
+        "actionType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorName",
+          "displayName": "ActionType",
           "required": true,
           "typeClasses": []
         },
-        "consumedVolume": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConsumedVolume",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -250,14 +277,217 @@
             }
           }
         },
-        "exportVolume": {
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "predictedImpact": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ExportVolume",
+          "displayName": "PredictedImpact",
           "required": true,
           "typeClasses": []
+        },
+        "proposalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiskLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.approve-social-action",
+      "status": "ACTIVE"
+    },
+    "enroll-actor-to-roster": {
+      "apiName": "enroll-actor-to-roster",
+      "description": "Enroll a new actor into the social-capital roster, setting initial adoption score and eligibility flags.",
+      "displayName": "Enroll Actor to Roster",
+      "operations": [
+        {
+          "objectTypeApiName": "ActorRosterEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorAlias": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorAlias",
+          "required": true,
+          "typeClasses": []
+        },
+        "adoptionScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AdoptionScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enrollmentTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnrollmentTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "governanceStatus": {
           "dataType": {
@@ -294,21 +524,39 @@
             }
           }
         },
-        "joinedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "JoinedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sosRewardActive": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rosterStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RosterStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "sosRewardEligible": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "SosRewardActive",
+          "displayName": "SosRewardEligible",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +584,7 @@
     },
     "execute-measure-cycle": {
       "apiName": "execute-measure-cycle",
-      "description": "Run a measurement step capturing current η, adoption, capture, and Φ values.",
+      "description": "Initiate and run a full observe-measure-implement-evaluate cycle, capturing metrics and computing deltas.",
       "displayName": "Execute Measure Cycle",
       "operations": [
         {
@@ -345,13 +593,13 @@
         }
       ],
       "parameters": {
-        "capturedVsAddressableGap": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapturedVsAddressableGap",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -363,12 +611,30 @@
           "required": true,
           "typeClasses": []
         },
-        "cycleIndex": {
+        "cyclePhase": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CycleIndex",
+          "displayName": "CyclePhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "cycleTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CycleTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "deltaFromBaseline": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DeltaFromBaseline",
           "required": true,
           "typeClasses": []
         },
@@ -378,15 +644,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "energyFlowAmplification": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EnergyFlowAmplification",
           "required": true,
           "typeClasses": []
         },
@@ -461,21 +718,39 @@
             }
           }
         },
-        "isGapClosing": {
+        "isComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsGapClosing",
+          "displayName": "IsComplete",
           "required": false,
           "typeClasses": []
         },
-        "measuredAt": {
+        "metricsCaptured": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "MeasuredAt",
+          "displayName": "MetricsCaptured",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,8 +778,8 @@
     },
     "propose-dry-run-action": {
       "apiName": "propose-dry-run-action",
-      "description": "Generate a dry-run social action proposal targeting a specific growth lever gap.",
-      "displayName": "Propose Dry-Run Social Action",
+      "description": "Create a dry-run social action proposal with predicted impact and risk assessment.",
+      "displayName": "Propose Dry-Run Action",
       "operations": [
         {
           "objectTypeApiName": "SocialActionProposal",
@@ -512,6 +787,24 @@
         }
       ],
       "parameters": {
+        "actionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActionType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,31 +894,49 @@
             }
           }
         },
-        "isDryRun": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDryRun",
-          "required": true,
-          "typeClasses": []
-        },
-        "proposedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProposedAt",
+          "displayName": "IsApproved",
           "required": false,
           "typeClasses": []
         },
-        "proposedDelta": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "predictedImpact": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ProposedDelta",
+          "displayName": "PredictedImpact",
           "required": true,
+          "typeClasses": []
+        },
+        "proposalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "riskLevel": {
@@ -634,15 +945,6 @@
           },
           "description": "",
           "displayName": "RiskLevel",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetLever": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetLever",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +972,7 @@
     },
     "record-growth-snapshot": {
       "apiName": "record-growth-snapshot",
-      "description": "Persist a new composite growth score snapshot at the current beat.",
+      "description": "Persist an as-of growth history snapshot computing the composite G score from current levers.",
       "displayName": "Record Growth Snapshot",
       "operations": [
         {
@@ -679,21 +981,30 @@
         }
       ],
       "parameters": {
-        "adoptionRate": {
+        "adoptionFraction": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "AdoptionRate",
+          "displayName": "AdoptionFraction",
           "required": true,
           "typeClasses": []
         },
-        "captureRate": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "captureRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CaptureRate",
+          "displayName": "CaptureRatio",
           "required": false,
           "typeClasses": []
         },
@@ -733,12 +1044,12 @@
           "required": true,
           "typeClasses": []
         },
-        "etaValue": {
+        "etaRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "EtaValue",
+          "displayName": "EtaRatio",
           "required": true,
           "typeClasses": []
         },
@@ -804,12 +1115,30 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "phiValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "PhiValue",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -847,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-minori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorRosterEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,20 +1287,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "scoreSnapshots",
-          "cardinality": "ONE",
-          "displayName": "scoreSnapshots",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GrowthScoreSnapshot.score-snapshot-for-roster.ActorRosterEntry",
+          "apiName": "growthSnapshots",
+          "cardinality": "MANY",
+          "displayName": "growthSnapshots",
+          "linkTypeRid": "ri.ActorRosterEntry.actor-roster-has-growth-snapshot.GrowthScoreSnapshot",
           "objectTypeApiName": "GrowthScoreSnapshot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "participatedActions",
+          "apiName": "valuationArtifacts",
           "cardinality": "MANY",
-          "displayName": "participatedActions",
-          "linkTypeRid": "ri.ActorRosterEntry.roster-entry-participates-in-action.SocialActionProposal",
-          "objectTypeApiName": "SocialActionProposal",
+          "displayName": "valuationArtifacts",
+          "linkTypeRid": "ri.ActorRosterEntry.actor-roster-contributes-to-valuation.ValuationArtifact",
+          "objectTypeApiName": "ValuationArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.minori-social-capital-growth-to-repository-anchor.ActorRosterEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.minori-social-capital-growth-to-canonical-parent.ActorRosterEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -987,7 +1325,7 @@
         "aliases": [],
         "apiName": "ActorRosterEntry",
         "datasources": [],
-        "description": "An individual actor in the social-capital network with their participation and contribution status.",
+        "description": "A participant in the social-capital network tracked by minori, representing an individual agent whose adoption and contribution behavior drives the growth score.",
         "displayName": "Actor Roster Entry",
         "icon": {
           "color": "#2D72D2",
@@ -997,24 +1335,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorName": {
+          "actorAlias": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorName",
-            "rid": "ri.ActorRosterEntry.actorName",
+            "displayName": "ActorAlias",
+            "rid": "ri.ActorRosterEntry.actorAlias",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consumedVolume": {
+          "adoptionScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ConsumedVolume",
-            "rid": "ri.ActorRosterEntry.consumedVolume",
+            "displayName": "AdoptionScore",
+            "rid": "ri.ActorRosterEntry.adoptionScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorRosterEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1045,6 +1395,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "enrollmentTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnrollmentTimestamp",
+            "rid": "ri.ActorRosterEntry.enrollmentTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1069,18 +1431,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exportVolume": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ExportVolume",
-            "rid": "ri.ActorRosterEntry.exportVolume",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1093,24 +1443,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "joinedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "JoinedAt",
-            "rid": "ri.ActorRosterEntry.joinedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorRosterEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sosRewardActive": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorRosterEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rosterStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RosterStatus",
+            "rid": "ri.ActorRosterEntry.rosterStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sosRewardEligible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "SosRewardActive",
-            "rid": "ri.ActorRosterEntry.sosRewardActive",
+            "displayName": "SosRewardEligible",
+            "rid": "ri.ActorRosterEntry.sosRewardEligible",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1525,7 @@
     "GrowthScoreSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,29 +1534,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "rosterEntries",
-          "cardinality": "MANY",
-          "displayName": "rosterEntries",
-          "linkTypeRid": "ri.GrowthScoreSnapshot.score-snapshot-for-roster.ActorRosterEntry",
+          "apiName": "actorRosterEntry",
+          "cardinality": "ONE",
+          "displayName": "actorRosterEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorRosterEntry.actor-roster-has-growth-snapshot.GrowthScoreSnapshot",
           "objectTypeApiName": "ActorRosterEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "socialActionProposals",
-          "cardinality": "ONE",
-          "displayName": "socialActionProposals",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialActionProposal.social-action-targets-lever.GrowthScoreSnapshot",
-          "objectTypeApiName": "SocialActionProposal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "valuationArtifacts",
-          "cardinality": "ONE",
-          "displayName": "valuationArtifacts",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ValuationArtifact.valuation-informs-snapshot.GrowthScoreSnapshot",
-          "objectTypeApiName": "ValuationArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1547,7 @@
         "aliases": [],
         "apiName": "GrowthScoreSnapshot",
         "datasources": [],
-        "description": "A point-in-time snapshot of the composite social-capital growth score G = 0.35·η + 0.30·adoption + 0.20·capture + 0.15·Φ.",
+        "description": "An as-of point-in-time record of the composite social-capital growth score G = 0.35·η + 0.30·adoption + 0.20·capture + 0.15·Φ.",
         "displayName": "Growth Score Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1200,24 +1557,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adoptionRate": {
+          "adoptionFraction": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AdoptionRate",
-            "rid": "ri.GrowthScoreSnapshot.adoptionRate",
+            "displayName": "AdoptionFraction",
+            "rid": "ri.GrowthScoreSnapshot.adoptionFraction",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "captureRate": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrowthScoreSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "captureRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CaptureRate",
-            "rid": "ri.GrowthScoreSnapshot.captureRate",
+            "displayName": "CaptureRatio",
+            "rid": "ri.GrowthScoreSnapshot.captureRatio",
             "status": {
               "type": "active"
             },
@@ -1272,12 +1641,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "etaValue": {
+          "etaRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "EtaValue",
-            "rid": "ri.GrowthScoreSnapshot.etaValue",
+            "displayName": "EtaRatio",
+            "rid": "ri.GrowthScoreSnapshot.etaRatio",
             "status": {
               "type": "active"
             },
@@ -1308,12 +1677,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrowthScoreSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "phiValue": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PhiValue",
             "rid": "ri.GrowthScoreSnapshot.phiValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrowthScoreSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1366,7 +1759,7 @@
     "MeasureCycleRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,11 +1768,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "measureCycles",
+          "apiName": "reactBeats",
           "cardinality": "MANY",
-          "displayName": "measureCycles",
-          "linkTypeRid": "ri.MeasureCycleRecord.measure-cycle-belongs-to-beat.ReactLoopBeat",
+          "displayName": "reactBeats",
+          "linkTypeRid": "ri.MeasureCycleRecord.measure-cycle-drives-react-beat.ReactLoopBeat",
           "objectTypeApiName": "ReactLoopBeat",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "valuationArtifact",
+          "cardinality": "ONE",
+          "displayName": "valuationArtifact",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ValuationArtifact.valuation-artifact-informs-measure-cycle.MeasureCycleRecord",
+          "objectTypeApiName": "ValuationArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1387,7 +1789,7 @@
         "aliases": [],
         "apiName": "MeasureCycleRecord",
         "datasources": [],
-        "description": "A single measure step in the observe-measure-implement-evaluate loop, capturing metrics at a given beat.",
+        "description": "A single measurement cycle in the observe-measure-implement-evaluate loop, capturing metrics and deltas for a given beat.",
         "displayName": "Measure Cycle Record",
         "icon": {
           "color": "#2D72D2",
@@ -1397,12 +1799,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capturedVsAddressableGap": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CapturedVsAddressableGap",
-            "rid": "ri.MeasureCycleRecord.capturedVsAddressableGap",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeasureCycleRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1421,12 +1823,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cycleIndex": {
+          "cyclePhase": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CycleIndex",
-            "rid": "ri.MeasureCycleRecord.cycleIndex",
+            "displayName": "CyclePhase",
+            "rid": "ri.MeasureCycleRecord.cyclePhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cycleTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CycleTimestamp",
+            "rid": "ri.MeasureCycleRecord.cycleTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deltaFromBaseline": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DeltaFromBaseline",
+            "rid": "ri.MeasureCycleRecord.deltaFromBaseline",
             "status": {
               "type": "active"
             },
@@ -1439,18 +1865,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MeasureCycleRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "energyFlowAmplification": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EnergyFlowAmplification",
-            "rid": "ri.MeasureCycleRecord.energyFlowAmplification",
             "status": {
               "type": "active"
             },
@@ -1493,24 +1907,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGapClosing": {
+          "isComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsGapClosing",
-            "rid": "ri.MeasureCycleRecord.isGapClosing",
+            "displayName": "IsComplete",
+            "rid": "ri.MeasureCycleRecord.isComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "measuredAt": {
+          "metricsCaptured": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "MeasuredAt",
-            "rid": "ri.MeasureCycleRecord.measuredAt",
+            "displayName": "MetricsCaptured",
+            "rid": "ri.MeasureCycleRecord.metricsCaptured",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeasureCycleRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeasureCycleRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1551,7 +1989,7 @@
     "ReactLoopBeat": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1560,12 +1998,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "reactLoopBeat",
+          "apiName": "measureCycleRecord",
           "cardinality": "ONE",
-          "displayName": "reactLoopBeat",
+          "displayName": "measureCycleRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeasureCycleRecord.measure-cycle-belongs-to-beat.ReactLoopBeat",
+          "linkTypeRid": "ri.MeasureCycleRecord.measure-cycle-drives-react-beat.ReactLoopBeat",
           "objectTypeApiName": "MeasureCycleRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "socialActionProposals",
+          "cardinality": "MANY",
+          "displayName": "socialActionProposals",
+          "linkTypeRid": "ri.ReactLoopBeat.react-beat-proposes-social-action.SocialActionProposal",
+          "objectTypeApiName": "SocialActionProposal",
           "status": "ACTIVE"
         }
       ],
@@ -1573,7 +2019,7 @@
         "aliases": [],
         "apiName": "ReactLoopBeat",
         "datasources": [],
-        "description": "A single iteration of the minori react loop following observe-measure-implement-evaluate.",
+        "description": "A single beat in the react loop that drives continuous adjustment of the growth runtime toward target scores.",
         "displayName": "React Loop Beat",
         "icon": {
           "color": "#2D72D2",
@@ -1583,24 +2029,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "beatNumber": {
+          "beatSequence": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "BeatNumber",
-            "rid": "ri.ReactLoopBeat.beatNumber",
+            "displayName": "BeatSequence",
+            "rid": "ri.ReactLoopBeat.beatSequence",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "completedAt": {
+          "beatTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.ReactLoopBeat.completedAt",
+            "displayName": "BeatTimestamp",
+            "rid": "ri.ReactLoopBeat.beatTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReactLoopBeat.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1679,24 +2137,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phase": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Phase",
-            "rid": "ri.ReactLoopBeat.phase",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReactLoopBeat.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.ReactLoopBeat.startedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReactLoopBeat.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseLatencyMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResponseLatencyMs",
+            "rid": "ri.ReactLoopBeat.responseLatencyMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggerCondition": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TriggerCondition",
+            "rid": "ri.ReactLoopBeat.triggerCondition",
             "status": {
               "type": "active"
             },
@@ -1737,7 +2219,7 @@
     "SocialActionProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1746,20 +2228,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetedSnapshots",
-          "cardinality": "MANY",
-          "displayName": "targetedSnapshots",
-          "linkTypeRid": "ri.SocialActionProposal.social-action-targets-lever.GrowthScoreSnapshot",
-          "objectTypeApiName": "GrowthScoreSnapshot",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "rosterEntries",
+          "apiName": "reactLoopBeat",
           "cardinality": "ONE",
-          "displayName": "rosterEntries",
+          "displayName": "reactLoopBeat",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorRosterEntry.roster-entry-participates-in-action.SocialActionProposal",
-          "objectTypeApiName": "ActorRosterEntry",
+          "linkTypeRid": "ri.ReactLoopBeat.react-beat-proposes-social-action.SocialActionProposal",
+          "objectTypeApiName": "ReactLoopBeat",
           "status": "ACTIVE"
         }
       ],
@@ -1767,7 +2241,7 @@
         "aliases": [],
         "apiName": "SocialActionProposal",
         "datasources": [],
-        "description": "A dry-run social action proposed by the react runtime to close a growth lever gap.",
+        "description": "A dry-run proposal for a social action that would influence the growth score, requiring evaluation before execution.",
         "displayName": "Social Action Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1777,6 +2251,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionType",
+            "rid": "ri.SocialActionProposal.actionType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialActionProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1837,36 +2335,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDryRun": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDryRun",
-            "rid": "ri.SocialActionProposal.isDryRun",
+            "displayName": "IsApproved",
+            "rid": "ri.SocialActionProposal.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProposedAt",
-            "rid": "ri.SocialActionProposal.proposedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialActionProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedDelta": {
+          "predictedImpact": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ProposedDelta",
-            "rid": "ri.SocialActionProposal.proposedDelta",
+            "displayName": "PredictedImpact",
+            "rid": "ri.SocialActionProposal.predictedImpact",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposalTimestamp",
+            "rid": "ri.SocialActionProposal.proposalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialActionProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1879,18 +2401,6 @@
             },
             "displayName": "RiskLevel",
             "rid": "ri.SocialActionProposal.riskLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetLever": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetLever",
-            "rid": "ri.SocialActionProposal.targetLever",
             "status": {
               "type": "active"
             },
@@ -1931,7 +2441,7 @@
     "ValuationArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1940,11 +2450,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "informedSnapshots",
+          "apiName": "measureCycles",
           "cardinality": "MANY",
-          "displayName": "informedSnapshots",
-          "linkTypeRid": "ri.ValuationArtifact.valuation-informs-snapshot.GrowthScoreSnapshot",
-          "objectTypeApiName": "GrowthScoreSnapshot",
+          "displayName": "measureCycles",
+          "linkTypeRid": "ri.ValuationArtifact.valuation-artifact-informs-measure-cycle.MeasureCycleRecord",
+          "objectTypeApiName": "MeasureCycleRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "actorRosterEntry",
+          "cardinality": "ONE",
+          "displayName": "actorRosterEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorRosterEntry.actor-roster-contributes-to-valuation.ValuationArtifact",
+          "objectTypeApiName": "ActorRosterEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2471,7 @@
         "aliases": [],
         "apiName": "ValuationArtifact",
         "datasources": [],
-        "description": "A static MAP artifact (ADR-2606261114) that measures where social-capital value could come from.",
+        "description": "A static MAP artifact (ADR-2606261114) that measures where social-capital value could come from, serving as the baseline for minori's reactive runtime.",
         "displayName": "Valuation Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1962,24 +2481,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "addressableValue": {
+          "addressableCount": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "AddressableValue",
-            "rid": "ri.ValuationArtifact.addressableValue",
+            "displayName": "AddressableCount",
+            "rid": "ri.ValuationArtifact.addressableCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "adrReference": {
+          "artifactTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ArtifactTimestamp",
+            "rid": "ri.ValuationArtifact.artifactTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.ValuationArtifact.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValuationArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CapturedCount",
+            "rid": "ri.ValuationArtifact.capturedCount",
             "status": {
               "type": "active"
             },
@@ -2046,12 +2589,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "somMilestone": {
+          "isCurrent": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "SomMilestone",
-            "rid": "ri.ValuationArtifact.somMilestone",
+            "displayName": "IsCurrent",
+            "rid": "ri.ValuationArtifact.isCurrent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValuationArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValuationArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2100,54 +2667,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "minoriSocialCapitalGrowthGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "minoriSocialCapitalGrowthGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.minori-social-capital-growth-to-repository-anchor.ActorRosterEntry",
+          "objectTypeApiName": "ActorRosterEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "minoriSocialCapitalGrowthDomainItems",
+          "cardinality": "MANY",
+          "displayName": "minoriSocialCapitalGrowthDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.minori-social-capital-growth-to-canonical-parent.ActorRosterEntry",
+          "objectTypeApiName": "ActorRosterEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMinori",
-    "description": "Ontology for the minori react-runtime that drives social-capital growth scoring (η, adoption, capture, Φ) through observe-measure-implement-evaluate cycles.",
-    "displayName": "Minori Social-Capital Growth Ontology",
+    "description": "Ontology for the minori react-runtime that drives social-capital growth scores toward net-giver phase transition via observe-measure-implement-evaluate cycles.",
+    "displayName": "Minori Social-Capital Growth Runtime",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-minori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

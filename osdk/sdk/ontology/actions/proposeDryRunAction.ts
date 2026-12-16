@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeDryRunAction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actionType: {
+      displayName: 'ActionType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +53,38 @@ export namespace proposeDryRunAction {
       nullable: false;
       type: 'string';
     };
-    isDryRun: {
-      displayName: 'IsDryRun';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    proposedAt: {
-      displayName: 'ProposedAt';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    proposedDelta: {
-      displayName: 'ProposedDelta';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    riskLevel: {
-      displayName: 'RiskLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    targetLever: {
-      displayName: 'TargetLever';
+    predictedImpact: {
+      displayName: 'PredictedImpact';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    proposalTimestamp: {
+      displayName: 'ProposalTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskLevel: {
+      displayName: 'RiskLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +104,13 @@ export namespace proposeDryRunAction {
   };
 
   /**
-   * Generate a dry-run social action proposal targeting a specific growth lever gap.
+   * Create a dry-run social action proposal with predicted impact and risk assessment.
    */
   export interface Params {
+    readonly actionType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +121,17 @@ export namespace proposeDryRunAction {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDryRun: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedDelta: ActionParam.PrimitiveType<'double'>;
+    readonly predictedImpact: ActionParam.PrimitiveType<'double'>;
 
-    readonly riskLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly proposalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly targetLever: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace proposeDryRunAction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a dry-run social action proposal targeting a specific growth lever gap.
+     * Create a dry-run social action proposal with predicted impact and risk assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeDryRunAction.Params,
@@ -132,30 +156,33 @@ export namespace proposeDryRunAction {
 }
 
 /**
- * Generate a dry-run social action proposal targeting a specific growth lever gap.
+ * Create a dry-run social action proposal with predicted impact and risk assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actionType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDryRun
- * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
- * @param {ActionParam.PrimitiveType<"double">} proposedDelta
- * @param {ActionParam.PrimitiveType<"string">} [riskLevel]
- * @param {ActionParam.PrimitiveType<"string">} targetLever
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} predictedImpact
+ * @param {ActionParam.PrimitiveType<"timestamp">} [proposalTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} riskLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeDryRunAction extends ActionDefinition<proposeDryRunAction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeDryRunAction';
-    description: 'Generate a dry-run social action proposal targeting a specific growth lever gap.';
-    displayName: 'Propose Dry-Run Social Action';
+    description: 'Create a dry-run social action proposal with predicted impact and risk assessment.';
+    displayName: 'Propose Dry-Run Action';
     modifiedEntities: {
       SocialActionProposal: {
         created: true;

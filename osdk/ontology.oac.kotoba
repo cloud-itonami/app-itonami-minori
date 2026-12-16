@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-minori")
   (:iri-base "https://itonami.cloud/ns/minori-social-capital-growth#")
-
-  (class :minori-social-capital-growth/GrowthScoreSnapshot
-    (:extends [:kotoba/Resource])
-    (:implements [:minori-social-capital-growth/DomainGovernedArtifact])
-    (:primary-key :minori-social-capital-growth/entityId)
-    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/compositeScore :minori-social-capital-growth/etaValue :minori-social-capital-growth/adoptionRate :minori-social-capital-growth/captureRate :minori-social-capital-growth/phiValue :minori-social-capital-growth/snapshotTimestamp])
-    (:invariant "G >= 0 && G <= 1 && etaValue >= 0 && adoptionRate >= 0 && captureRate >= 0 && phiValue >= 0")
-    (:meaning "Enforces that the composite score G is always within [0, 1] and that individual levers (η, adoption, capture, Φ) are non-negative."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :minori-social-capital-growth/ActorRosterEntry
     (:extends [:kotoba/Resource])
-    (:implements [:minori-social-capital-growth/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :minori-social-capital-growth/entityId)
-    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/actorName :minori-social-capital-growth/sosRewardActive :minori-social-capital-growth/exportVolume :minori-social-capital-growth/consumedVolume :minori-social-capital-growth/joinedAt])
-    (:invariant "isNetGiverPhase == (etaValue >= 1.0)")
-    (:meaning "Guards the phase transition from net-taker (η < 1) to net-giver (η ≥ 1) as the ADR's 本丸 milestone."))
+    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/actorAlias :minori-social-capital-growth/rosterStatus :minori-social-capital-growth/sosRewardEligible :minori-social-capital-growth/enrollmentTimestamp :minori-social-capital-growth/adoptionScore])
+    (:invariant "G >= 0.0 && G <= 1.0 && etaRatio >= 0.0 && adoptionFraction >= 0.0 && captureRatio >= 0.0 && phiValue >= 0.0")
+    (:meaning "Enforces that the composite growth score G remains within valid bounds and that all component levers (η, adoption, capture, Φ) are non-negat"))
+
+  (class :minori-social-capital-growth/GrowthScoreSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minori-social-capital-growth/entityId)
+    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/compositeScore :minori-social-capital-growth/etaRatio :minori-social-capital-growth/adoptionFraction :minori-social-capital-growth/captureRatio :minori-social-capital-growth/phiValue :minori-social-capital-growth/snapshotTimestamp])
+    (:invariant "etaRatio >= 1.0 implies phaseTransitioned == true")
+    (:meaning "Guards the net-giver phase transition threshold, ensuring η reaches ≥1 before marking the actor as phase-transitioned."))
 
   (class :minori-social-capital-growth/MeasureCycleRecord
     (:extends [:kotoba/Resource])
-    (:implements [:minori-social-capital-growth/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :minori-social-capital-growth/entityId)
-    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/cycleIndex :minori-social-capital-growth/capturedVsAddressableGap :minori-social-capital-growth/energyFlowAmplification :minori-social-capital-growth/measuredAt :minori-social-capital-growth/isGapClosing])
-    (:invariant "adoptionRate <= 1.0 && adoptionRate >= 0")
-    (:meaning "Ensures adoption rate is computed against the full roster and never exceeds 1.0."))
-
-  (class :minori-social-capital-growth/SocialActionProposal
-    (:extends [:kotoba/Resource])
-    (:implements [:minori-social-capital-growth/DomainGovernedArtifact])
-    (:primary-key :minori-social-capital-growth/entityId)
-    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/targetLever :minori-social-capital-growth/proposedDelta :minori-social-capital-growth/isDryRun :minori-social-capital-growth/proposedAt :minori-social-capital-growth/riskLevel])
-    (:invariant "isDryRun == true || riskLevel != 'high'")
-    (:meaning "Prevents any SocialActionProposal from being marked as executed without explicit evaluation approval."))
-
-  (class :minori-social-capital-growth/ValuationArtifact
-    (:extends [:kotoba/Resource])
-    (:implements [:minori-social-capital-growth/DomainGovernedArtifact])
-    (:primary-key :minori-social-capital-growth/entityId)
-    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/adrReference :minori-social-capital-growth/addressableValue :minori-social-capital-growth/somMilestone :minori-social-capital-growth/valuationPath])
-    (:invariant "beatNumber > 0 && beatNumber is monotonically increasing across all ReactLoopBeat instances")
-    (:meaning "Guards that beat numbers in the react loop are strictly monotonically increasing."))
+    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/cyclePhase :minori-social-capital-growth/metricsCaptured :minori-social-capital-growth/deltaFromBaseline :minori-social-capital-growth/cycleTimestamp :minori-social-capital-growth/isComplete])
+    (:invariant "adoptionFraction == count(sosRewardEligible == true) / count(all)")
+    (:meaning "Ensures that adoption fraction is computed correctly as the ratio of eligible actors running SoS reward to total roster size."))
 
   (class :minori-social-capital-growth/ReactLoopBeat
     (:extends [:kotoba/Resource])
-    (:implements [:minori-social-capital-growth/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :minori-social-capital-growth/entityId)
-    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/beatNumber :minori-social-capital-growth/phase :minori-social-capital-growth/startedAt :minori-social-capital-growth/completedAt :minori-social-capital-growth/isHealthy])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A single iteration of the minori react loop following observe-measure-implement-evaluate."))
+    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/beatSequence :minori-social-capital-growth/triggerCondition :minori-social-capital-growth/responseLatencyMs :minori-social-capital-growth/beatTimestamp :minori-social-capital-growth/isHealthy])
+    (:invariant "isComplete == true implies cyclePhase == 'evaluate'")
+    (:meaning "Prevents a measure cycle from being marked complete unless all four phases (observe, measure, implement, evaluate) have been visited."))
 
-  (relation :minori-social-capital-growth/scoreSnapshotForRoster
-    (:from :minori-social-capital-growth/GrowthScoreSnapshot)
-    (:to :minori-social-capital-growth/ActorRosterEntry)
+  (class :minori-social-capital-growth/SocialActionProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minori-social-capital-growth/entityId)
+    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/actionType :minori-social-capital-growth/predictedImpact :minori-social-capital-growth/riskLevel :minori-social-capital-growth/proposalTimestamp :minori-social-capital-growth/isApproved])
+    (:invariant "isApproved == true implies (riskLevel == 'low' || riskLevel == 'medium') && predictedImpact > 0.0")
+    (:meaning "Ensures that a social action proposal cannot be approved unless its risk level is low or medium and predicted impact is positive."))
+
+  (class :minori-social-capital-growth/ValuationArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minori-social-capital-growth/entityId)
+    (:required [:minori-social-capital-growth/entityId :minori-social-capital-growth/valuationPath :minori-social-capital-growth/addressableCount :minori-social-capital-growth/capturedCount :minori-social-capital-growth/artifactTimestamp :minori-social-capital-growth/isCurrent])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A static MAP artifact (ADR-2606261114) that measures where social-capital value could come from, serving as the baseline for minori's reactive runtime."))
+
+  (relation :minori-social-capital-growth/actorRosterHasGrowthSnapshot
+    (:from :minori-social-capital-growth/ActorRosterEntry)
+    (:to :minori-social-capital-growth/GrowthScoreSnapshot)
     (:foreign-key :minori-social-capital-growth/entityId))
 
-  (relation :minori-social-capital-growth/measureCycleBelongsToBeat
+  (relation :minori-social-capital-growth/measureCycleDrivesReactBeat
     (:from :minori-social-capital-growth/MeasureCycleRecord)
     (:to :minori-social-capital-growth/ReactLoopBeat)
     (:foreign-key :minori-social-capital-growth/entityId))
 
-  (relation :minori-social-capital-growth/socialActionTargetsLever
-    (:from :minori-social-capital-growth/SocialActionProposal)
-    (:to :minori-social-capital-growth/GrowthScoreSnapshot)
-    (:foreign-key :minori-social-capital-growth/entityId))
-
-  (relation :minori-social-capital-growth/valuationInformsSnapshot
-    (:from :minori-social-capital-growth/ValuationArtifact)
-    (:to :minori-social-capital-growth/GrowthScoreSnapshot)
-    (:foreign-key :minori-social-capital-growth/entityId))
-
-  (relation :minori-social-capital-growth/rosterEntryParticipatesInAction
-    (:from :minori-social-capital-growth/ActorRosterEntry)
+  (relation :minori-social-capital-growth/reactBeatProposesSocialAction
+    (:from :minori-social-capital-growth/ReactLoopBeat)
     (:to :minori-social-capital-growth/SocialActionProposal)
     (:foreign-key :minori-social-capital-growth/entityId))
 
-  (action :minori-social-capital-growth/record-growth-snapshot
-    (:target :minori-social-capital-growth/GrowthScoreSnapshot)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Persist a new composite growth score snapshot at the current beat."))
+  (relation :minori-social-capital-growth/valuationArtifactInformsMeasureCycle
+    (:from :minori-social-capital-growth/ValuationArtifact)
+    (:to :minori-social-capital-growth/MeasureCycleRecord)
+    (:foreign-key :minori-social-capital-growth/entityId))
+
+  (relation :minori-social-capital-growth/actorRosterContributesToValuation
+    (:from :minori-social-capital-growth/ActorRosterEntry)
+    (:to :minori-social-capital-growth/ValuationArtifact)
+    (:foreign-key :minori-social-capital-growth/entityId))
+
+  (cross-relation :minori-social-capital-growth/minoriSocialCapitalGrowthToRepositoryAnchor
+    (:from :minori-social-capital-growth/ActorRosterEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :minori-social-capital-growth/repositoryAnchorId))
+
+  (cross-relation :minori-social-capital-growth/minoriSocialCapitalGrowthToCanonicalParent
+    (:from :minori-social-capital-growth/ActorRosterEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :minori-social-capital-growth/canonicalTargetId))
 
   (action :minori-social-capital-growth/enroll-actor-to-roster
     (:target :minori-social-capital-growth/ActorRosterEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Add a new actor to the social-capital roster and initialize their contribution tracking."))
+    (:meaning "Enroll a new actor into the social-capital roster, setting initial adoption score and eligibility flags."))
 
   (action :minori-social-capital-growth/execute-measure-cycle
     (:target :minori-social-capital-growth/MeasureCycleRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run a measurement step capturing current η, adoption, capture, and Φ values."))
-
-  (action :minori-social-capital-growth/propose-dry-run-action
-    (:target :minori-social-capital-growth/SocialActionProposal)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Generate a dry-run social action proposal targeting a specific growth lever gap."))
+    (:meaning "Initiate and run a full observe-measure-implement-evaluate cycle, capturing metrics and computing deltas."))
 
   (action :minori-social-capital-growth/advance-react-loop-beat
     (:target :minori-social-capital-growth/ReactLoopBeat)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark the current beat as completed and initiate the next beat in the react loop."))
+    (:meaning "Process the next beat in the react loop, adjusting runtime parameters toward growth targets."))
+
+  (action :minori-social-capital-growth/propose-dry-run-action
+    (:target :minori-social-capital-growth/SocialActionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a dry-run social action proposal with predicted impact and risk assessment."))
+
+  (action :minori-social-capital-growth/record-growth-snapshot
+    (:target :minori-social-capital-growth/GrowthScoreSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Persist an as-of growth history snapshot computing the composite G score from current levers."))
+
+  (action :minori-social-capital-growth/approve-social-action
+    (:target :minori-social-capital-growth/SocialActionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a dry-run social action proposal for execution, transitioning it from proposed to approved state."))
 
 )
